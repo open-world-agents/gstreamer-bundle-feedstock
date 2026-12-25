@@ -1,5 +1,5 @@
-{% set version = "1.28.7" %}
-{% set gst_version = "1.28.7" %}
+{% set version = "1.28.10" %}
+{% set gst_version = "1.28.10" %}
 
 package:
   name: gstreamer-bundle
@@ -11,7 +11,7 @@ build:
 
 requirements:
   run:
-    - pygobject =3.56.2
+    - pygobject =3.56.3
     - gst-python ={{ gst_version }}
     - gst-libav ={{ gst_version }}
     - gstreamer ={{ gst_version }}
@@ -22,6 +22,10 @@ requirements:
     # Additional dependencies needed to be fixed to prevent error
     # - gettext=0.21.1 # maybe no matter..
     # - graphite2=1.3.14=he0c23c2_0  # Issue which graphite2 is calling ucrtbased.dll, which is debug dll, seems to be resolved as 2025-10-21
+
+test:
+  commands:
+    - python -c "import gi; gi.require_version('Gst', '1.0'); from gi.repository import Gst; Gst.init(None); assert Gst.ElementFactory.find('fakesrc'); assert Gst.ElementFactory.find('avdec_h264')"
 
 about:
   home: https://github.com/open-world-agents/open-world-agents
